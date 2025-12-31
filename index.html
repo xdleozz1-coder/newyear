@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My S | 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-pink: #ffafbd;
+            --deep-rose: #c9184a;
+            --champagne: #fff5f5;
+            --text-main: #4a0404;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background: var(--champagne);
+            font-family: 'Unbounded', sans-serif;
+            color: var(--text-main);
+            overflow: hidden; /* Prevents scrolling for an app-like feel */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Large glowing initial 'S' */
+        .initial-bg {
+            position: fixed;
+            font-size: 100vw;
+            font-weight: 700;
+            color: rgba(201, 24, 74, 0.04);
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Heart Animation */
+        .heart {
+            position: absolute;
+            color: var(--rose-pink);
+            pointer-events: none;
+            z-index: 2;
+            animation: floatUp linear forwards;
+            filter: drop-shadow(0 0 5px rgba(255, 175, 189, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            letter-spacing: -1px;
+            color: var(--deep-rose);
+        }
+
+        .location-tag {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        /* Interactive Countdown Cards */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(201, 24, 74, 0.08);
+            border: 1px solid rgba(201, 24, 74, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:active { transform: scale(0.95); }
+
+        .card span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--deep-rose);
+        }
+
+        .card label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+        }
+
+        /* Touch-to-Reveal Interaction */
+        .interactive-box {
+            background: var(--deep-rose);
+            color: white;
+            padding: 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(201, 24, 74, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .interactive-box:hover { transform: translateY(-5px); }
+
+        #secret-text {
+            display: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            line-height: 1.4;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .instruction {
+            font-size: 0.7rem;
+            margin-top: 15px;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body onclick="spawnHeart(event)">
+
+    <div class="initial-bg">S</div>
+
+    <div class="main-container">
+        <h1>To My Princess,</h1>
+        <div class="location-tag">I LOVE YOU <br>Happy new year sudu</div>
+
+        <div class="countdown-grid">
+            <div class="card"><span id="days">00</span><label>Days</label></div>
+            <div class="card"><span id="hours">00</span><label>Hrs</label></div>
+            <div class="card"><span id="mins">00</span><label>Min</label></div>
+            <div class="card"><span id="secs">00</span><label>Sec</label></div>
+        </div>
+
+        <div class="interactive-box" id="box" onclick="revealSecret(event)">
+            <div id="prompt">Tap for my heart ❤️</div>
+            <div id="secret-text">
+                "mn oyt godaaaak adarei suduu me kale math ekk hitiya wagema hamadama math ekka inna mn oyge witharai hamadama mge lagin inna ummmmmmmmmmmmah ❤️😘
+                ."
+            </div>
+        </div>
+        
+        <p class="instruction">Tap anywhere to send a kiss</p>
+    </div>
+
+    <script>
+        // 1. Precise Countdown
+        function updateCountdown() {
+            const target = new Date("January 1, 2026 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('secs').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }
+        setInterval(updateCountdown, 1000);
+
+        // 2. Automatic Pink Heart Flow
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️'; 
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHeart, 400); // Constant flow of pink hearts
+
+        // 3. Manual Tap Heart
+        function spawnHeart(e) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.animationDuration = '2s';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        }
+
+        // 4. Interactive Reveal
+        function revealSecret(e) {
+            e.stopPropagation(); // Prevents spawning a heart exactly under the button
+            document.getElementById('prompt').style.display = 'none';
+            document.getElementById('secret-text').style.display = 'block';
+            document.getElementById('box').style.background = '#800e2b';
+        }
+    </script>
+</body>
+</html>
